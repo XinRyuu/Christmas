@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,13 +12,15 @@
 <body>
 
     <div class="snow-container" id="snow"></div>
+    <div class="sparkle-container" id="sparkles"></div>
 
     <main class="christmas-scene">
 
         <p class="subtitle">A little something for you</p>
 
         <div class="tree">
-            <div class="star">✦</div>
+            <div class="star" id="christmasStar" title="Click me!">✦</div>
+
             <div class="tree-part tree-top"></div>
             <div class="tree-part tree-middle"></div>
             <div class="tree-part tree-bottom"></div>
@@ -40,30 +41,47 @@
         <div class="separator">❄</div>
 
         <p class="message">
-    I hope this Christmas brings you warmth, happiness,
-    and countless little reasons to smile. May life always
-    be gentle with you, and may your days be filled with
-    beautiful moments worth remembering.
-</p>
+            I hope this Christmas brings you warmth, happiness,
+            and countless little reasons to smile. May life always
+            be gentle with you, and may your days be filled with
+            beautiful moments worth remembering.
+        </p>
 
-<p class="ending">
-    No matter where life takes us, I'll always wish
-    the very best for you.
-</p>
+        <p class="ending">
+            No matter where life takes us, I'll always wish
+            the very best for you.
+        </p>
 
-<p class="love-message">
-    Aku sayang sama kamu.
-</p>
+        <p class="love-message">
+            Aku sayang sama kamu.
+        </p>
 
-<p class="signature">
-    With all my warmth, always ♡
-</p>
+        <p class="signature">
+            With all my warmth, always ♡
+        </p>
+
+        <button class="surprise-button" id="surpriseButton">
+            A little surprise for you ♡
+        </button>
+
+        <section class="surprise" id="surprise" hidden>
+            <div class="gift-icon" id="giftIcon">🎁</div>
+
+            <p class="surprise-message">
+                If there's one thing I wish for this Christmas,
+                it's that life keeps giving you reasons to smile.
+
+                And if I could make one wish of my own,
+                it would be to see you happy,
+                wherever life takes you.
+            </p>
+
+            <p class="surprise-signature">
+                With love, always ♡
+            </p>
+        </section>
 
     </main>
-
-    <footer>
-        MADE WITH LOVE · CHRISTMAS 2026
-    </footer>
 
     <script src="script.js"></script>
 </body>
