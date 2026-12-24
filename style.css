@@ -27,6 +27,7 @@ body {
     width: 90%;
     max-width: 650px;
     padding: 40px 20px;
+    position: relative;
     z-index: 2;
     animation: appear 2s ease forwards;
 }
@@ -40,6 +41,8 @@ body {
     opacity: 0;
     animation: appear 2s ease 0.5s forwards;
 }
+
+/* Christmas tree */
 
 .tree {
     position: relative;
@@ -130,6 +133,8 @@ body {
 .light-5 { top: 165px; left: 80px; animation-delay: 0.8s; }
 .light-6 { top: 90px; left: 55px; animation-delay: 1.2s; }
 
+/* Main heading */
+
 h1 {
     font-family: 'Great Vibes', cursive;
     font-size: clamp(48px, 10vw, 75px);
@@ -198,10 +203,40 @@ h1 {
     animation: appear 2s ease 4s forwards;
 }
 
+/* Surprise hint */
+
+.surprise-hint {
+    position: relative;
+    z-index: 10;
+    margin-top: 30px;
+    text-align: center;
+    animation: hintFadeIn 1.5s ease forwards;
+}
+
+.hint-title {
+    color: #f8dca5;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.hint-subtitle {
+    color: #c5cce0;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    opacity: 0.85;
+}
+
 /* Surprise button */
 
 .surprise-button {
-    margin-top: 28px;
+    position: relative;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
     padding: 13px 25px;
     background: transparent;
     border: 1px solid #d9bd83;
@@ -211,16 +246,26 @@ h1 {
     font-size: 13px;
     letter-spacing: 1px;
     cursor: pointer;
-    transition: all 0.3s ease;
-    opacity: 0;
-    animation: appear 2s ease 4.5s forwards;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    animation: gentleFloat 2s ease-in-out infinite;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .surprise-button:hover {
-    background: #d9bd83;
-    color: #0b1728;
-    box-shadow: 0 0 20px rgba(248, 220, 165, 0.35);
-    transform: translateY(-3px);
+    background: rgba(217, 189, 131, 0.15);
+    box-shadow: 0 0 20px rgba(217, 189, 131, 0.2);
+}
+
+.surprise-button:disabled {
+    animation: none;
+    cursor: default;
+}
+
+.button-arrow {
+    display: inline-block;
+    animation: arrowBounce 1s ease-in-out infinite;
 }
 
 /* Surprise reveal */
@@ -230,6 +275,8 @@ h1 {
 }
 
 .surprise {
+    position: relative;
+    z-index: 2;
     margin: 35px auto 10px;
     max-width: 430px;
     opacity: 0;
@@ -291,6 +338,7 @@ footer {
     top: -20px;
     color: white;
     user-select: none;
+    pointer-events: none;
     animation: snowfall linear forwards;
 }
 
@@ -298,8 +346,11 @@ footer {
     position: absolute;
     color: #ffe6a3;
     font-size: 16px;
+    pointer-events: none;
     animation: sparkleBurst 1.2s ease-out forwards;
 }
+
+/* Animations */
 
 @keyframes snowfall {
     to {
@@ -368,93 +419,6 @@ footer {
     100% { transform: scale(1.1) rotate(0); }
 }
 
-@media (max-width: 480px) {
-    .christmas-scene {
-        padding: 15px;
-    }
-
-    .tree {
-        transform: scale(0.85);
-        margin-bottom: 5px;
-    }
-
-    .message {
-        font-size: 13px;
-    }
-
-    .love-message {
-        font-size: 28px;
-    }
-
-    .surprise-message {
-        font-size: 13px;
-    }
-
-    footer {
-        font-size: 8px;
-        letter-spacing: 2px;
-    }
-}
-
-/* Surprise hint */
-.surprise-hint {
-    margin-top: 30px;
-    text-align: center;
-    animation: hintFadeIn 1.5s ease forwards;
-}
-
-.hint-title {
-    color: #f8dca5;
-    font-family: 'Playfair Display', serif;
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.hint-subtitle {
-    color: #c5cce0;
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    opacity: 0.85;
-}
-
-/* Surprise button */
-.surprise-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 15px;
-    padding: 13px 25px;
-    background: transparent;
-    border: 1px solid #d9bd83;
-    border-radius: 30px;
-    color: #f8dca5;
-    font-family: 'Playfair Display', serif;
-    font-size: 13px;
-    letter-spacing: 1px;
-    cursor: pointer;
-    opacity: 1;
-    visibility: visible;
-    animation: gentleFloat 2s ease-in-out infinite;
-    transition: all 0.3s ease;
-}
-
-.surprise-button:hover {
-    background: rgba(217, 189, 131, 0.15);
-    box-shadow: 0 0 20px rgba(217, 189, 131, 0.2);
-    transform: translateY(-3px);
-}
-
-.surprise-button:disabled {
-    animation: none;
-    cursor: default;
-}
-
-.button-arrow {
-    display: inline-block;
-    animation: arrowBounce 1s ease-in-out infinite;
-}
-
 @keyframes gentleFloat {
     0%, 100% {
         transform: translateY(0);
@@ -481,5 +445,42 @@ footer {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .christmas-scene {
+        padding: 15px;
+    }
+
+    .tree {
+        transform: scale(0.85);
+        margin-bottom: 5px;
+    }
+
+    .message {
+        font-size: 13px;
+    }
+
+    .love-message {
+        font-size: 28px;
+    }
+
+    .surprise-message {
+        font-size: 13px;
+    }
+
+    .hint-title {
+        font-size: 14px;
+    }
+
+    .surprise-button {
+        font-size: 12px;
+        padding: 12px 18px;
+    }
+
+    footer {
+        font-size: 8px;
+        letter-spacing: 2px;
     }
 }
